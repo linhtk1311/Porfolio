@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linh Moon Tran | Digital Marketing Portfolio</title>
+    <meta name="description" content="Professional portfolio of Linh Moon Tran - Digital Marketing & Content Strategy.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0f1113;
+            --text-light: #f4f4f4;
+            --text-dark: #1a1a1a;
+            --primary: #8B1E1E;
+            --transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: auto; /* Disabled for custom smooth scroll */ }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 8%; }
+        
+        section { min-height: 100vh; padding: 15vh 0; display: flex; align-items: center; position: relative; overflow: hidden; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; width: 100%; padding: 40px 8%; z-index: 1000; display: flex; justify-content: space-between; mix-blend-mode: difference; color: white; transition: var(--transition); }
+        .nav-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; }
+
+        /* Hero */
+        #hero { background: var(--bg-dark); }
+        .hero-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8rem; align-items: center; width: 100%; }
+        .hero-image-container { 
+            width: 100%; 
+            aspect-ratio: 4/5; 
+            max-width: 550px; 
+            background: #1a1a1a; 
+            border-radius: 4px; 
+            overflow: hidden; 
+            position: relative;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            transform-style: preserve-3d;
+        }
+        .hero-image-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            object-position: center 20%; /* Focusing more on the face/upper body */
+            transition: var(--transition);
+            transform: scale(1.1);
+            will-change: transform;
+        }
+        .hero-image-container:hover img { transform: scale(1.05); }
+        .hero-text h1 { font-size: clamp(3.5rem, 8vw, 6.5rem); line-height: 0.9; margin-bottom: 2.5rem; letter-spacing: -4px; }
+        .hero-text .role { font-size: 1.8rem; font-family: 'Playfair Display', serif; font-style: italic; color: #888; margin-bottom: 3.5rem; display: block; }
+        
+        .hero-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-item { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; transition: 0.4s var(--ease); }
+        .contact-item:hover { transform: translateY(-5px); }
+        .contact-item .label { margin-bottom: 0.2rem; font-size: 0.6rem; opacity: 0.4; }
+        .contact-item p { font-weight: 600; font-size: 0.95rem; letter-spacing: 0.5px; }
+
+        /* Typography & Layout */
+        .display-medium { font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; margin-bottom: 3rem; letter-spacing: -2px; }
+        .label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3em; display: block; margin-bottom: 2rem; opacity: 0.6; }
+
+        .reveal { opacity: 0; transform: translateY(80px); transition: transform 1.2s var(--ease), opacity 1.2s var(--ease); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Mockup Placeholders */
+        .mockup-wrapper {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 4rem 0;
+            transition: var(--transition);
+        }
+        .mockup-wrapper::before {
+            content: 'PLACEHOLDER FOR PROJECT MOCKUP';
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.5em;
+            opacity: 0.2;
+        }
+        .mockup-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s var(--ease);
+        }
+        .mockup-wrapper.filled img { opacity: 1; }
+        .mockup-wrapper.filled::before { display: none; }
+
+        .mockup-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            width: 100%;
+        }
+        .mockup-wrapper.small {
+            height: 35vh;
+            margin: 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        /* Themes & Slides - Bold & High Contrast */
+        .theme-hero { background: var(--bg-dark); color: var(--text-light); }
+        .theme-about { background: #064e3b; color: #ecfdf5; } /* Bold Emerald */
+        .theme-education { background: #4c0519; color: #fff1f2; } /* Deep Burgundy */
+        .theme-experience { background: #1e1b4b; color: #eef2ff; } /* Royal Indigo */
+        
+        .theme-01 { background: #7c2d12; color: #fff7ed; } /* Burnt Orange */
+        .theme-02 { background: #134e4a; color: #f0fdfa; } /* Midnight Teal */
+        .theme-03 { background: #3b0764; color: #faf5ff; } /* Deep Purple */
+        
+        .theme-contact { background: var(--bg-dark); color: #fff; }
+
+        /* Label overrides for dark bold backgrounds */
+        .theme-about .label, .theme-education .label, .theme-experience .label, 
+        .theme-01 .label, .theme-02 .label, .theme-03 .label { color: #fff; opacity: 0.6; }
+        
+        .mockup-wrapper.contain img { object-fit: contain; }
+
+        /* Project Structure */
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10rem; align-items: center; }
+        .project-details { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 4rem; 
+            margin-top: 5rem; 
+            border-top: 1px solid rgba(0,0,0,0.05); 
+            padding-top: 4rem; 
+        }
+        .theme-01 .project-details, .theme-03 .project-details { border-top-color: rgba(255,255,255,0.1); }
+        
+        .detail-item h5 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem; opacity: 0.5; }
+        .detail-item ul { list-style: none; }
+        .detail-item ul li { margin-bottom: 0.8rem; font-size: 1.1rem; font-weight: 600; }
+        .detail-item p { font-size: 1.1rem; font-weight: 600; }
+
+        /* Contact Footer */
+        #contact { background: var(--bg-dark); color: #fff; text-align: left; padding: 25vh 0; }
+        .big-footer { font-size: clamp(3rem, 12vw, 10rem); display: block; text-decoration: none; color: inherit; margin: 6rem 0; font-family: 'Playfair Display', serif; line-height: 0.8; letter-spacing: -6px; transition: var(--transition); }
+        .big-footer:hover { transform: skewX(-5deg); color: #8B1E1E; }
+
+        /* Custom Scroll Smoothing */
+        .scroll-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        @media (max-width: 1100px) {
+            .hero-layout, .project-grid { grid-template-columns: 1fr; gap: 6rem; }
+            .hero-image-container { max-width: 100%; }
+            .project-details { grid-template-columns: 1fr; gap: 3rem; }
+            nav { padding: 30px 6%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="nav-logo">LINH MOON.</div>
+        <div style="font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; font-weight: 800; opacity: 0.6;">&mdash;</div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" data-speed="0.1">
+        <div class="container">
+            <div class="hero-layout">
+                <div class="hero-image-container reveal" data-parallax="0.15">
+                    <img src="https://scontent.fsgn2-10.fna.fbcdn.net/v/t39.30808-6/603895814_3467881540017749_5338126428986584306_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=dd6889&_nc_eui2=AeGU9ajqEDYSfkIwd1JS6PHX5zVsyNy0neXnNWzI3LSd5SJsP04Xolj_91ztSHssjnG-Juzum95ht1R2JatFLDK7&_nc_ohc=M4ZN_YEcH-YQ7kNvwE6QqTo&_nc_oc=Adp2B4RJsbJqD6KP_UapaTBGG4BEoEkR64CftsfCEXfhB4YcHJDzmo1ePifiQ8xyF4bN8b3gjcEWUknDwAkf1s4u&_nc_zt=23&_nc_ht=scontent.fsgn2-10.fna&_nc_gid=Xri8OVoBnps6qyhgNIuqpQ&_nc_ss=7a3a8&oh=00_Af0CJjw4HNFx5Nr54FAKLl6sw-onXVtw7vcKOS_lPmc5fg&oe=69E78237" alt="Linh Moon Tran">
+                </div>
+                <div class="hero-text reveal">
+                    <span class="label">Digital Strategy Portfolio</span>
+                    <h1>Integrated Marketing Specialist</h1>
+                    <span class="role">Cohesive brand experiences</span>
+                    
+                    <div class="hero-contact">
+                        <a href="mailto:linhmoonhn1997@gmail.com" class="contact-item">
+                            <span class="label">Email</span>
+                            <p>linhmoonhn1997@gmail.com</p>
+                        </a>
+                        <a href="https://instagram.com/allenar.moon" target="_blank" class="contact-item">
+                            <span class="label">Instagram</span>
+                            <p>@allenar.moon</p>
+                        </a>
+                        <div class="contact-item">
+                            <span class="label">Base in</span>
+                            <p>Ho Chi Minh City, VN</p>
+                        </div>
+                        <div class="contact-item">
+                            <span class="label">Contact</span>
+                            <p>+84 94 756 3308</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="theme-about" data-speed="0.05">
+        <!-- Decoration background color and icons -->
+        <div style="position: absolute; top: -10%; right: -5%; width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(139,30,30,0.08) 0%, transparent 70%); border-radius: 50%; filter: blur(80px); pointer-events: none;"></div>
+        <div style="position: absolute; bottom: -10%; left: -5%; width: 30vw; height: 30vw; background: radial-gradient(circle, rgba(0,0,0,0.05) 0%, transparent 70%); border-radius: 50%; filter: blur(60px); pointer-events: none;"></div>
+        
+        <div style="position: absolute; top: 10%; right: 5%; font-size: 15rem; opacity: 0.03; pointer-events: none; transform: rotate(15deg); filter: blur(5px);"><i class="fa-solid fa-camera"></i></div>
+        <div style="position: absolute; bottom: 10%; left: 0%; font-size: 10rem; opacity: 0.02; pointer-events: none; transform: rotate(-10deg); filter: blur(3px);"><i class="fa-solid fa-bullhorn"></i></div>
+
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="project-grid">
+                <div class="reveal" data-parallax="-0.08">
+                    <span class="label">Brand Narrative</span>
+                    <h2 class="display-medium">Curating Cohesive Visuals, Crafting Human Connections.</h2>
+                </div>
+                <div class="reveal">
+                    <div style="margin-bottom: 3rem;">
+                        <h3 style="font-size: 2.8rem; line-height: 1.1; color: #fff; font-family: 'Playfair Display', serif; font-weight: 900; margin-bottom: 0.5rem; white-space: nowrap;">Trần Khánh Linh</h3>
+                        <span style="font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.3em; color: #fbbf24; font-weight: 700; opacity: 0.9;">About Me</span>
+                    </div>
+                    <p style="font-size: 1.15rem; line-height: 1.8; font-family: 'Inter', sans-serif; color: #f0fdf4; opacity: 0.9;">
+                        I am an Integrated Marketing Specialist with a unique blend of aesthetic vision and high-stakes service precision. Leveraging my background in aviation operations and F&B brand development, I bring a relentless focus on quality and detail to every digital touchpoint.<br><br>My approach is truly hands-on. I don’t just ideate; I produce. From brand photography to cinematic social content, I design end-to-end experiences that don’t just capture attention—they build lasting loyalty and elevate the brand journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="theme-education">
+        <div class="container">
+            <div class="project-grid">
+                <div class="reveal">
+                    <span class="label">Academic Background</span>
+                    <h2 class="display-medium" style="color: #fff;">Education.</h2>
+                    <div style="margin-bottom: 5rem;">
+                        <h4 style="font-size: 2rem; color: #fbbf24; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">VTC Academy</h4>
+                        <p style="font-size: 1.4rem; font-weight: 600; color: #fff;">Bachelor of [Digital Marketing]</p>
+                        <p style="opacity: 0.7; font-size: 1.1rem; color: #fff;">2024 &mdash; 2026</p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div style="display: flex; flex-direction: column; gap: 2rem;">
+                        <div class="mockup-wrapper small filled contain" style="height: 35vh; background: rgba(255,255,255,0.05); border: none;">
+                            <img src="https://vtc.edu.vn/wp-content/uploads/2026/03/BANNER-LONchuong-trinh-dao-tao.jpg?v=1773631577" alt="VTC Academy Banner">
+                        </div>
+                        <div class="mockup-wrapper small filled contain" style="height: 35vh; background: rgba(255,255,255,0.05); border: none;">
+                            <img src="https://i.ytimg.com/vi/YxSzMrqxQGQ/maxresdefault.jpg" alt="VTC Academy Education">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="theme-experience">
+        <div class="container">
+            <span class="label">Professional Journey</span>
+            <h2 class="display-medium">Work Experience.</h2>
+            
+            <div class="project-grid" style="align-items: start; gap: 4rem;">
+                <!-- Left Column (First 2 exps) -->
+                <div class="reveal">
+                    <!-- Exp 1 -->
+                    <div style="margin-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.4rem; color: #fbbf24;"><i class="fa-solid fa-chart-line" style="margin-right: 10px; opacity: 0.8;"></i>Digital Marketing Executive</h4>
+                            <span style="opacity: 0.5; font-size: 0.9rem; color: #fff;">Present</span>
+                        </div>
+                        <p style="font-weight: 600; margin-bottom: 1rem; color: #fff;">Pho Co Quan (F&B)</p>
+                        <ul style="list-style: none; opacity: 0.8; font-size: 1rem; line-height: 1.8; color: #eef2ff;">
+                            <li>&bull; Developed and executed digital marketing plans to enhance brand visibility.</li>
+                            <li>&bull; Produced creative visual content, including photography and short-form videos (Reels/TikTok).</li>
+                            <li>&bull; Managed social media platforms and engaged with the community to drive organic growth.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 2 -->
+                    <div style="margin-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.4rem; color: #fbbf24;"><i class="fa-solid fa-clapperboard" style="margin-right: 10px; opacity: 0.8;"></i>Creative Content Creator</h4>
+                            <span style="opacity: 0.5; font-size: 0.9rem; color: #fff;">Aug 2024 &mdash; Present</span>
+                        </div>
+                        <p style="font-weight: 600; margin-bottom: 1rem; color: #fff;">Entertainment Industry (Freelance)</p>
+                        <ul style="list-style: none; opacity: 0.8; font-size: 1rem; line-height: 1.8; color: #eef2ff;">
+                            <li>&bull; Collaborated with artists to define their visual identity and creative direction.</li>
+                            <li>&bull; Specialized in cinematic photography and trend-driven video production.</li>
+                            <li>&bull; Crafted authentic stories that connect artists with their audience.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Column (Next 2 exps) -->
+                <div class="reveal">
+                    <!-- Exp 3 -->
+                    <div style="margin-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.4rem; color: #fbbf24;"><i class="fa-solid fa-plane-up" style="margin-right: 10px; opacity: 0.8;"></i>Ground Operations Specialist</h4>
+                            <span style="opacity: 0.5; font-size: 0.9rem; color: #fff;">Mar 2019 &mdash; Apr 2024</span>
+                        </div>
+                        <p style="font-weight: 600; margin-bottom: 1rem; color: #fff;">Vietnam Airlines</p>
+                        <ul style="list-style: none; opacity: 0.8; font-size: 1rem; line-height: 1.8; color: #eef2ff;">
+                            <li>&bull; Delivered 4-star and 5-star international service standards to passengers.</li>
+                            <li>&bull; Handled high-pressure situations and resolved customer concerns with patience and empathy.</li>
+                            <li>&bull; Ensured operational efficiency in a fast-paced aviation environment.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Exp 4 -->
+                    <div style="margin-bottom: 4rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                            <h4 style="font-size: 1.4rem; color: #fbbf24;"><i class="fa-solid fa-utensils" style="margin-right: 10px; opacity: 0.8;"></i>Customer Service</h4>
+                            <span style="opacity: 0.5; font-size: 0.9rem; color: #fff;">May 2015 &mdash; Jan 2019</span>
+                        </div>
+                        <p style="font-weight: 600; margin-bottom: 1rem; color: #fff;">Ashima (Golden Gate Group)</p>
+                        <ul style="list-style: none; opacity: 0.8; font-size: 1rem; line-height: 1.8; color: #eef2ff;">
+                            <li>&bull; Provided premium dining service and built strong relationships with guests.</li>
+                            <li>&bull; Assisted in implementing local marketing activities and brand quality control.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT 01 -->
+    <section id="project-1" class="theme-01">
+        <div class="container">
+            <span class="label">Featured Work &mdash; 01</span>
+            <div class="project-grid">
+                <div class="reveal">
+                    <h2 class="display-medium">Creative Content for Artists & Beyond.</h2>
+                    <p style="font-weight: 600; font-size: 1.3rem; margin-bottom: 1.5rem; color: #fbbf24;">Aug 2024 &ndash; Present</p>
+                    <p style="opacity: 0.7; font-size: 1.1rem;">I love capturing the most authentic moments of artists through my lens. By combining photography, filming, and social media editing, I help creators share their stories and connect better with their audience in a natural, impactful way.</p>
+                </div>
+                <div class="reveal">
+                    <div class="mockup-grid">
+                        <div class="mockup-wrapper small filled" id="mockup-1-a">
+                            <img src="https://scontent.fsgn2-11.fna.fbcdn.net/v/t39.30808-6/508741843_3258193327653239_4286047674522182384_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFSFqhQG4iwMO-p_PF-SuNVPTPkCIMUGcY9M-QIgxQZxiTMy3AacO1oTb6eXChVcIp4E3O_CaJLSzdHIetm1KqS&_nc_ohc=95OSARxpR7cQ7kNvwGhUT44&_nc_oc=Adob-SyBCOmmaZQgux8kzRuYpSG5-L5AXNykNf2NvtWnb5E9sdajwzSMFKbqIBix3LTUaM8vljOSEGSw-GS6mSUl&_nc_zt=23&_nc_ht=scontent.fsgn2-11.fna&_nc_gid=hKATaC0PK2Dp5TqxsCEh1A&_nc_ss=7a3a8&oh=00_Af1YQBpfWun9yjkyOaHzvxf_z2JKUQzUcDTlfSQWRCFIGw&oe=69E77F02" alt="Project 1a">
+                        </div>
+                        <div class="mockup-wrapper small filled" id="mockup-1-b">
+                            <img src="https://scontent.fsgn2-7.fna.fbcdn.net/v/t39.30808-6/508476810_3258193754319863_5044265496355243457_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHWEgnpRSrt_s8h6ICHXhgvdqd6DomOPol2p3oOiY4-iceK5KhySMx166iCDfWMx9t9EN8p35kjfg8ZbsnnvX8g&_nc_ohc=QR3zRfPFVp0Q7kNvwG3SbVL&_nc_oc=AdoLmastd0t05iOil6ZbiohywTDmNM9gA8C1yRAJTjBnbnNXHv8mQYJ3M9zria6AyUgzuZaqSuxLHBg0bzzGI6KM&_nc_zt=23&_nc_ht=scontent.fsgn2-7.fna&_nc_gid=8D2H_Y2CaH99m4OKL98BBQ&_nc_ss=7a3a8&oh=00_Af1zLOyxgWDhuuwN4Tqpr0HmMJN5pvIgSGKKD42Np5kyXQ&oe=69E77EBE" alt="Project 1b">
+                        </div>
+                        <div class="mockup-wrapper small filled" id="mockup-1-c">
+                            <img src="https://scontent.fsgn2-7.fna.fbcdn.net/v/t39.30808-6/506863848_3258193727653199_6089927581499186698_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFCaJG0r7I4bB5tLU7OuFRibOY8GEyGOkts5jwYTIY6S2P4zyUHp_PJalUsAVeLz8xEKzDdd056cG3-RNM9rtQo&_nc_ohc=eSV2caUPVHUQ7kNvwHrXsu8&_nc_oc=AdoUkSRMBjY2cA-6xCry0J_k8fKQgbQHMz7lAn5Q0ieC3ZrY1ahsgLcZBNtbNLILsYZw5ngmkJoMF0s0icDFbvml&_nc_zt=23&_nc_ht=scontent.fsgn2-7.fna&_nc_gid=j5yTLN8npeXL0HQSpcKH3A&_nc_ss=7a3a8&oh=00_Af3zKKo2QrNZWWFP5TRJgvGPdOPPseCIra5ishJASH66TQ&oe=69E77FA1" alt="Project 1c">
+                        </div>
+                        <div class="mockup-wrapper small filled" id="mockup-1-d">
+                            <img src="https://scontent.fsgn2-8.fna.fbcdn.net/v/t39.30808-6/509282693_3258192637653308_5102917207164076275_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGJ1s94OZpCxEtqKVSh1-ElEwb-gcdq4YMTBv6Bx2rhg7FD0kfrdsK4qlrGuW6-0h8mKSTPPVx9owR6554rsn7R&_nc_ohc=C8hsCIaNyGYQ7kNvwHohwZk&_nc_oc=Adovn1AenEsA-McSZ29HJHyi0ohrW3IAXaky9Jgf4VYz1fwZ7n_itS4QvBVVxS2W0RWQdbtPYMItnJs8rNMcHmul&_nc_zt=23&_nc_ht=scontent.fsgn2-8.fna&_nc_gid=B1q7jX_k_f48D-uBOlihsg&_nc_ss=7a3a8&oh=00_Af2IC7r9nRhbM4D-xHZndzhgQ8aPpGMe0EFExmxV9Z8jtA&oe=69E7AD16" alt="Project 1d">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-details reveal">
+                <div class="detail-item">
+                    <h5>Focus</h5>
+                    <ul>
+                        <li>Social Presence</li>
+                        <li>Visual Storytelling</li>
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <h5>Key Tasks</h5>
+                    <ul>
+                        <li>Visual Content Production</li>
+                        <li>Social Media Management</li>
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <h5>Toolkit</h5>
+                    <p>Meta Suite, CapCut, Adobe Lightroom.</p>
+                </div>
+                <div class="detail-item">
+                    <h5>Skills</h5>
+                    <p>Photography & Filming, Social Content Strategy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT 02 -->
+    <section id="project-2" class="theme-02">
+        <div class="container">
+            <span class="label" style="opacity: 0.3;">Featured Work &mdash; 02</span>
+            <div class="project-grid">
+                <div class="reveal">
+                    <div class="mockup-wrapper filled" id="mockup-2" style="background: rgba(0,0,0,0.05);">
+                        <img src="https://spirit.vietnamairlines.com/old/tintuc/NewsDK/11625/120181106160429.jpg" alt="Vietnam Airlines Service">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <h2 class="display-medium">Operational Service Excellence.</h2>
+                    <p style="font-weight: 600; font-size: 1.3rem; margin-bottom: 1.5rem; color: #81624c;">Mar 2019 &ndash; Apr 2024</p>
+                    <p style="opacity: 0.8; font-size: 1.1rem;">Bringing the warmth and hospitality of a national carrier to every passenger. My time at Vietnam Airlines taught me how to stay calm, patient, and professional, ensuring a smooth and pleasant journey for everyone even in the busiest moments.</p>
+                </div>
+            </div>
+            <div class="project-details reveal" style="border-top-color: rgba(129, 98, 76, 0.2);">
+                <div class="detail-item">
+                    <h5>Context</h5>
+                    <p>Vietnam Airlines Ground Ops.</p>
+                </div>
+                <div class="detail-item">
+                    <h5>Challenges</h5>
+                    <ul>
+                        <li>Busy Flight Schedules</li>
+                        <li>Customer Support</li>
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <h5>Core Skills</h5>
+                    <p>Patience, Empathy & Communication.</p>
+                </div>
+                <div class="detail-item">
+                    <h5>Standards</h5>
+                    <p>Skytrax 4-Star & 5-Star Service Quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT 03 -->
+    <section id="project-3" class="theme-03">
+        <div class="container">
+            <span class="label">Featured Work &mdash; 03</span>
+            <div class="project-grid">
+                <div class="reveal">
+                    <h2 class="display-medium">F&B Service & Digital Marketing.</h2>
+                    <p style="font-weight: 600; font-size: 1.3rem; margin-bottom: 1.5rem;">May 2015 &ndash; Jan 2019</p>
+                    <p style="opacity: 0.6; font-size: 1.1rem;">Building a complete guest journey by combining my on-ground service experience at Ashima with digital marketing strategies at Pho Co Quan. I believe that understanding the authentic dining experience is the key to creating content that truly resonates with the audience.</p>
+                </div>
+                <div class="reveal">
+                    <div class="mockup-grid">
+                        <div class="mockup-wrapper small filled" id="mockup-3-a">
+                            <img src="https://gcs.tripi.vn/public-tripi/tripi-feed/img/473892eNg/ashima-nguyen-trai-4.jpg" alt="Ashima Service">
+                        </div>
+                        <div class="mockup-wrapper small filled" id="mockup-3-b">
+                            <img src="https://butl.vn/wp-content/uploads/2026/03/pho-co-quan-4.webp" alt="Pho Co Quan Branding">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="project-details reveal">
+                <div class="detail-item">
+                    <h5>Brands</h5>
+                    <ul>
+                        <li>Ashima (Golden Gate Group)</li>
+                        <li>Pho Co Quan (F&B)</li>
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <h5>Roles</h5>
+                    <ul>
+                        <li>Customer Service Specialist</li>
+                        <li>Digital Marketing Executive</li>
+                    </ul>
+                </div>
+                <div class="detail-item">
+                    <h5>Experience</h5>
+                    <p>High-End Service Standards & Creative Social Content</p>
+                </div>
+                <div class="detail-item">
+                    <h5>Skillset</h5>
+                    <p>Photography, Social Planning & Guest Relationship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="theme-contact">
+        <div class="container">
+            <div class="reveal" style="text-align: center;">
+                <span class="label" style="color: #fff; opacity: 0.5;">Based in HCMC &bull; Available Worldwide</span>
+                
+                <div style="margin: 4rem 0;">
+                    <a href="mailto:linhmoonhn1997@gmail.com" class="big-footer">Start the Talk.</a>
+                </div>
+
+                <p style="font-size: 1.4rem; font-family: 'Playfair Display', serif; margin-bottom: 3rem; opacity: 0.9; color: #8B1E1E; font-weight: 700;">"Always ready for new stories and cinematic adventures."</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; max-width: 800px; margin: 0 auto 4rem auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 3rem;">
+                    <div>
+                        <h5 style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; margin-bottom: 1rem; opacity: 0.5;">Email</h5>
+                        <p style="font-weight: 600;">linhmoonhn1997@gmail.com</p>
+                    </div>
+                    <div>
+                        <h5 style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; margin-bottom: 1rem; opacity: 0.5;">Facebook</h5>
+                        <p style="font-weight: 600;">Linh Moon Tran</p>
+                    </div>
+                    <div>
+                        <h5 style="text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; margin-bottom: 1rem; opacity: 0.5;">Instagram</h5>
+                        <p style="font-weight: 600;">allenar.moon</p>
+                    </div>
+                </div>
+
+                <p style="opacity: 0.3; font-size: 0.8rem;">&copy; 2026 Linh Moon Tran. All Rights Reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Custom Smooth Scroll and Parallax Engine
+        class PremiumScroll {
+            constructor() {
+                this.scrollPos = 0;
+                this.targetPos = 0;
+                this.ease = 0.075; // Smoothness factor
+                this.elements = document.querySelectorAll('[data-parallax]');
+                this.init();
+            }
+
+            init() {
+                window.addEventListener('scroll', () => {
+                    this.targetPos = window.scrollY;
+                });
+                this.render();
+            }
+
+            render() {
+                // Linear interpolation (lerp) for smooth motion
+                this.scrollPos += (this.targetPos - this.scrollPos) * this.ease;
+                
+                // Update Parallax Elements
+                this.elements.forEach(el => {
+                    const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+                    const offset = this.scrollPos * speed;
+                    el.style.transform = `translateY(${offset}px)`;
+                });
+
+                // Update Navbar Visibility
+                const nav = document.getElementById('navbar');
+                if (this.scrollPos > 100) {
+                    nav.style.background = 'rgba(15, 17, 19, 0.8)';
+                    nav.style.backdropFilter = 'blur(10px)';
+                    nav.style.padding = '20px 8%';
+                } else {
+                    nav.style.background = 'transparent';
+                    nav.style.backdropFilter = 'none';
+                    nav.style.padding = '40px 8%';
+                }
+
+                requestAnimationFrame(() => this.render());
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Scroll Engine
+            new PremiumScroll();
+
+            // Reveal Animation on Scroll
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Smooth scroll for anchors
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        // Function to fill mockup links (User can use this in console or we can add a listener)
+        function fillMockup(id, url) {
+            const wrapper = document.getElementById(`mockup-${id}`);
+            if (wrapper) {
+                wrapper.innerHTML = `<img src="${url}" alt="Project Mockup ${id}">`;
+                wrapper.classList.add('filled');
+            }
+        }
+    </script>
+</body>
+</html>

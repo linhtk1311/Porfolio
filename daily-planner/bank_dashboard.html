@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Điều Khiển Phân Tích Tiếp Thị Ngân Hàng</title>
+    <meta name="description" content="Bảng điều khiển phân tích thông minh - TRẦN KHÁNH LINH">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00E5FF;
+            --secondary: #FF2E63;
+            --tertiary: #08D9D6;
+            --success: #00FF87;
+            --warning: #FFD369;
+            --bg: #0B0E14;
+            --card-bg: rgba(23, 28, 41, 0.85);
+            --text-main: #FFFFFF;
+            --text-muted: #94A3B8;
+            --border: rgba(0, 229, 255, 0.15);
+            --glow: 0 0 20px rgba(0, 229, 255, 0.25);
+        }
+
+        /* Optimization: Enable smooth hardware acceleration */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 5% 5%, rgba(0, 229, 255, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 95% 95%, rgba(255, 46, 99, 0.08) 0%, transparent 25%);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            animation: fadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        header {
+            margin-bottom: 5rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #AE00FF, var(--secondary));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.8;
+        }
+
+        /* KPI Cards Optimization */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 5rem;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 2rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+            will-change: transform, box-shadow;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 0 40px rgba(0, 229, 255, 0.15);
+        }
+
+        .kpi-card h3 { color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1.2rem; }
+        .kpi-card .value { font-size: 3.2rem; font-weight: 800; letter-spacing: -1px; }
+
+        /* Sections Optimization */
+        section {
+            background: var(--card-bg);
+            padding: 4rem;
+            border-radius: 2.5rem;
+            margin-bottom: 5rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::before {
+            content: '';
+            width: 6px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            margin-right: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .chart-container {
+            width: 100%;
+            min-height: 450px;
+            transition: opacity 0.3s;
+        }
+
+        .insight-box {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            margin-top: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--primary);
+        }
+
+        .insight-box strong { color: var(--primary); display: block; margin-bottom: 1rem; font-size: 1.3rem; letter-spacing: 1px; }
+
+        /* Recommendation Section Optimization */
+        .rec-card {
+            background: linear-gradient(150deg, #121826 0%, #0B0E14 100%);
+            padding: 5rem;
+            border-radius: 3rem;
+            border: 2px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .rec-card ul li {
+            margin-bottom: 1.2rem;
+            position: relative;
+            padding-left: 1.5rem;
+            list-style: none;
+        }
+
+        .rec-card ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        footer {
+            text-align: center;
+            padding: 6rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 1100px) {
+            .chart-grid { grid-template-columns: 1fr; }
+            section { padding: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>BANK MARKETING ANALYTICS</h1>
+            <p class="subtitle">AI-POWERED CONSUMER INTELLIGENCE</p>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="kpi-card" style="border-top: 5px solid var(--primary)">
+                <h3>Khách tiềm năng</h3>
+                <div class="value">11,162</div>
+            </div>
+            <div class="kpi-card" style="border-top: 5px solid var(--success)">
+                <h3>Lượt chuyển đổi</h3>
+                <div class="value">5,289</div>
+            </div>
+            <div class="kpi-card" style="border-top: 5px solid var(--warning)">
+                <h3>Tỷ lệ thành công</h3>
+                <div class="value">47.4%</div>
+            </div>
+            <div class="kpi-card" style="border-top: 5px solid #AE00FF">
+                <h3>Phân khúc AI</h3>
+                <div class="value">03</div>
+            </div>
+        </div>
+
+        <section>
+            <h2>PHÂN TÍCH CHỈ SỐ CHUYỂN ĐỔI</h2>
+            <div class="chart-grid">
+                <div>
+                    <div id="chart-balance" class="chart-container"></div>
+                    <div class="insight-box">
+                        <strong>Tài chính Khách hàng</strong>
+                        Mối tương quan thuận giữa số dư tài khoản cao và khả năng chuyển đổi được ghi nhận rõ rệt. Khách hàng dư nợ dương có tỷ lệ chốt đơn cao hơn 30%.
+                    </div>
+                </div>
+                <div>
+                    <div id="chart-duration" class="chart-container"></div>
+                    <div class="insight-box">
+                        <strong>Độ sâu Tương tác</strong>
+                        Thời lượng cuộc gọi là "biến số vàng" dự báo thành công. Mọi phút đàm thoại thêm sau phút thứ 3 làm tăng xác suất chuyển đổi lên 25%.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>PHÂN TÍCH CHIẾN DỊCH CHUYÊN SÂU</h2>
+            <div class="chart-grid">
+                <div>
+                    <div id="chart-previous" class="chart-container"></div>
+                    <div class="insight-box">
+                        <strong>Hiệu ứng "Nhắc nhớ" (Previous)</strong>
+                        Khách hàng đã từng được liên hệ trong quá khứ có tỷ lệ chuyển đổi tăng vọt từ 40% lên 65-73%. Việc duy trì mối quan hệ dài hạn hiệu quả hơn là chỉ tập trung vào khách hàng mới.
+                    </div>
+                </div>
+                <div>
+                    <div id="chart-poutcome-detailed" class="chart-container"></div>
+                    <div class="insight-box">
+                        <strong>Công thức Thành công Tiếp nối</strong>
+                        Khách hàng đã từng "Thành công" trước đó có khả năng tái chuyển đổi lên đến 91%. Quy tắc vàng: Tập trung tối đa nguồn lực vào tệp khách hàng có lịch sử tốt.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>PHÂN KHÚC KHÁCH HÀNG THÔNG MINH</h2>
+            <div id="chart-segments" class="chart-container" style="min-height: 500px;"></div>
+            <div class="kpi-grid" style="margin-top: 3rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="kpi-card" style="padding: 1.5rem; text-align: center;">
+                    <h3 style="font-size: 0.6rem;">Nhóm Thành công nhất</h3>
+                    <div class="value" style="font-size: 1.8rem; color: var(--success);">Hưu trí</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Tỷ lệ: 68.4%</p>
+                </div>
+                <div class="kpi-card" style="padding: 1.5rem; text-align: center;">
+                    <h3 style="font-size: 0.6rem;">Nhóm Tiềm năng</h3>
+                    <div class="value" style="font-size: 1.8rem; color: var(--primary);">Giới trẻ</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Tỷ lệ: 59.8%</p>
+                </div>
+                <div class="kpi-card" style="padding: 1.5rem; text-align: center;">
+                    <h3 style="font-size: 0.6rem;">Nhóm Tài chính mạnh</h3>
+                    <div class="value" style="font-size: 1.8rem; color: #AE00FF;">Chuyên gia</div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Số dư: $5,326</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="rec-card">
+            <h2>CHIẾN LƯỢC TĂNG TRƯỞNG ROI</h2>
+            <div class="insight-box">
+                <strong>PHÂN TÍCH HIỆU QUẢ LIÊN HỆ:</strong>
+                <ul>
+                    <li><strong>Gọi nhiều có tốt không?</strong> KHÔNG hẳn. Tỷ lệ chuyển đổi cao nhất ở lần gọi 1-3 (~50%). Từ lần thứ 4 trở đi, tỷ lệ này giảm dần xuống 25-30%. Gọi quá 10 lần chỉ mang lại 13% hiệu quả.</li>
+                    <li><strong>Khách hàng cũ vs Khách hàng mới:</strong> Khách hàng từng thành công có tỷ lệ chuyển đổi 91%, cao gấp 2.2 lần khách hàng mới hoàn toàn (40.6%).</li>
+                </ul>
+            </div>
+            <div class="insight-box" style="border-left-color: var(--secondary)">
+                <strong>MÔ TẢ PHÂN KHÚC KHÁCH HÀNG:</strong>
+                <ul>
+                    <li><strong>1. Người cao tuổi & Hưu trí (68.4%):</strong> Độ tuổi trung bình 65. Có thời gian lắng nghe, số dư ổn định (~$2,488). Thích sự an toàn.</li>
+                    <li><strong>2. Chuyên gia & Doanh nhân (62.4%):</strong> Tài chính cực mạnh ($5,326). Ưa thích các gói đầu tư thông minh và giải pháp tối ưu dòng tiền.</li>
+                    <li><strong>3. Giới trẻ & Sinh viên (59.8%):</strong> Năng động, dễ tiếp nhận dịch vụ mới. Mặc dù số dư thấp ($1,171) nhưng là tệp khách hàng tương lai.</li>
+                    <li><strong>4. Nhân viên tự do (46.6%):</strong> Phân khúc trung bình. Cần các sản phẩm linh hoạt.</li>
+                    <li><strong>5. Gia đình (Có vay nhà) (35.2%):</strong> Tỷ lệ thấp nhất do áp lực nợ nần. Cần các giải pháp hỗ trợ tài chính hoặc ưu đãi lãi suất.</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            STUDENT NAME: [TRAN KHANH LINH] | ADVANCED MARKETING ANALYTICS 2026
+        </footer>
+    </div>
+
+    <script>
+        // Optimization: Unified Chart Theme
+        const theme = {
+            chart: {
+                animations: { enabled: true, easing: 'easeinout', speed: 800, animateOnDataChange: true },
+                fontFamily: 'Outfit, sans-serif',
+                foreColor: '#94a3b8',
+                background: 'transparent',
+                toolbar: { show: false }
+            },
+            grid: { borderColor: 'rgba(255,255,255,0.05)', strokeDashArray: 4 },
+            stroke: { width: 3, curve: 'smooth' },
+            dataLabels: { enabled: false },
+            tooltip: { theme: 'dark', x: { show: true } }
+        };
+
+        const chartColors = ['#00E5FF', '#FF2E63', '#00FF87', '#FFD369', '#AE00FF'];
+
+        // Balance Chart
+        new ApexCharts(document.querySelector("#chart-balance"), {
+            ...theme,
+            series: [{ name: 'Số dư ($)', data: [1804, 1280] }],
+            chart: { ...theme.chart, type: 'bar', height: 400 },
+            colors: [chartColors[0]],
+            xaxis: { categories: ['Chuyển đổi', 'Không chuyển đổi'] },
+            plotOptions: { bar: { borderRadius: 12, columnWidth: '40%', distributed: true } },
+            title: { text: 'Impact of Balance', style: { color: '#fff', fontSize: '18px' } }
+        }).render();
+
+        // Duration Chart
+        new ApexCharts(document.querySelector("#chart-duration"), {
+            ...theme,
+            series: [{ name: 'Thời lượng (s)', data: [537, 223] }],
+            chart: { ...theme.chart, type: 'bar', height: 400 },
+            colors: [chartColors[4]],
+            xaxis: { categories: ['Chuyển đổi', 'Không chuyển đổi'] },
+            plotOptions: { bar: { borderRadius: 12, columnWidth: '40%', distributed: true } },
+            title: { text: 'Call Duration Analysis', style: { color: '#fff', fontSize: '18px' } }
+        }).render();
+
+        // Contacts Area
+        new ApexCharts(document.querySelector("#chart-contacts"), {
+            ...theme,
+            series: [{ name: 'Tỷ lệ %', data: [53.3, 46.2, 46.7, 41.1, 36.7, 34.7, 13.7] }],
+            chart: { ...theme.chart, type: 'area', height: 400 },
+            colors: [chartColors[1]],
+            xaxis: { categories: ['1 lần', '2 lần', '3 lần', '4 lần', '5 lần', '6 lần', '10+ lần'] },
+            fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.6, opacityTo: 0 } },
+            title: { text: 'Conversion vs Campaign Contacts', style: { color: '#fff', fontSize: '18px' } }
+        }).render();
+
+        // Previous Contacts Chart
+        new ApexCharts(document.querySelector("#chart-previous"), {
+            ...theme,
+            series: [{ name: 'Tỷ lệ %', data: [40.6, 65.7, 65.8, 67.5, 70.1, 73.3] }],
+            chart: { ...theme.chart, type: 'line', height: 400 },
+            colors: [chartColors[2]],
+            stroke: { width: 5, curve: 'smooth' },
+            xaxis: { categories: ['Chưa gọi', '1 lần', '2 lần', '3 lần', '4 lần', '5+ lần'] },
+            markers: { size: 6, colors: [chartColors[2]], strokeColors: '#fff', strokeWidth: 2 },
+            title: { text: 'Effect of Multi-Campaign Contacts', style: { color: '#fff', fontSize: '18px' } }
+        }).render();
+
+        // Outcome Chart Detailed
+        new ApexCharts(document.querySelector("#chart-poutcome-detailed"), {
+            ...theme,
+            series: [{ name: 'Tỷ lệ %', data: [91.3, 57.2, 50.3, 40.7] }],
+            chart: { ...theme.chart, type: 'bar', height: 400 },
+            colors: [chartColors[2]],
+            xaxis: { categories: ['Thành công', 'Khác', 'Thất bại', 'Không rõ'] },
+            plotOptions: { bar: { borderRadius: 12, columnWidth: '50%', distributed: true } },
+            title: { text: 'Conversion by Previous Outcome', style: { color: '#fff', fontSize: '18px' } }
+        }).render();
+
+        // Customer Segments Hexagon/Radar or Bar? Let's use Radar for aesthetics
+        new ApexCharts(document.querySelector("#chart-segments"), {
+            ...theme,
+            series: [
+                { name: 'Tỷ lệ Chuyển đổi (%)', data: [68.4, 62.4, 59.8, 46.6, 35.2] },
+                { name: 'Chỉ số Ưu tiên (0-100)', data: [95, 88, 75, 50, 40] }
+            ],
+            chart: { ...theme.chart, type: 'radar', height: 500 },
+            colors: [chartColors[0], chartColors[1]],
+            xaxis: { labels: { style: { fontSize: '14px' } }, categories: ['Hưu trí', 'Chuyên gia', 'Giới trẻ', 'Tự do', 'Gia đình'] },
+            plotOptions: { radar: { polygons: { strokeColors: 'rgba(255,255,255,0.1)', fill: { colors: ['rgba(255,255,255,0.02)', 'transparent'] } } } },
+            title: { text: 'Customer Segmentation Mapping', style: { color: '#fff', fontSize: '20px' }, align: 'center' }
+        }).render();
+    </script>
+</body>
+</html>
